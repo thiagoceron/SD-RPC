@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package calculadora;
+
+service Calculadora {
+  rpc Registrar (PedidoRegistro) returns (RespostaRegistro);
+
+  rpc Somar (PedidoCalculo) returns (RespostaCalculo);
+  rpc Dividir (PedidoCalculo) returns (RespostaDivisao);
+
+  rpc GerarFibonacci (PedidoFibonacci) returns (stream RespostaFibonacci);
+
+  rpc CalcularMedia (stream PedidoNumero) returns (RespostaMedia);
+}
+
+//Mensagens de Registro
+message PedidoRegistro {
+  string nome = 1; // Nome do cliente
+}
+
+message RespostaRegistro {
+  string mensagem = 1; // Mensagem de boas-vindas
+}
+
+//Mensagens de Cálculo
+message PedidoCalculo {
+  int32 a = 1;
+  int32 b = 2;
+}
+
+message RespostaCalculo {
+  int32 resultado = 1;
+}
+
+message RespostaDivisao {
+  float resultado = 1;
+}
+
+//Mensagens de Fibonacci
+message PedidoFibonacci {
+  int32 quantidade = 1;
+}
+
+message RespostaFibonacci {
+  int32 numero = 1;
+}
+
+//Mensagens da Média
+message PedidoNumero {
+  int32 numero = 1;
+}
+
+message RespostaMedia {
+  float resultado = 1;
+}
